@@ -1,20 +1,17 @@
-import { forwardRef } from 'react';
-
-const Input = forwardRef(({ label, error, className = '', ...props }, ref) => (
-  <div className={className}>
-    {label && (
-      <label className="block text-sm font-medium text-slate-700 mb-1.5">{label}</label>
-    )}
-    <input
-      ref={ref}
-      className={`w-full rounded-btn border px-3 py-2 text-sm transition-colors placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 ${
-        error ? 'border-red-300 focus:ring-red-500/40 focus:border-red-500' : 'border-slate-300'
-      }`}
-      {...props}
-    />
-    {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
-  </div>
-));
-
-Input.displayName = 'Input';
-export default Input;
+export default function Input({ label, hint, error, required, className = '', ...props }) {
+  return (
+    <label className="block">
+      {label && (
+        <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gov-muted">
+          {label}{required && <span className="text-gov-red"> *</span>}
+        </span>
+      )}
+      <input
+        className={`w-full rounded-btn border bg-white px-3 py-2 text-sm text-gov-ink placeholder:text-[#93a1b1] focus:border-gov-blue focus:outline-none focus:ring-1 focus:ring-gov-blue ${error ? 'border-gov-red' : 'border-gov-line'} ${className}`}
+        {...props}
+      />
+      {hint && !error && <span className="mt-1 block text-xs text-gov-muted">{hint}</span>}
+      {error && <span className="mt-1 block text-xs text-gov-red">{error}</span>}
+    </label>
+  );
+}

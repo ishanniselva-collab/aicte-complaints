@@ -1,57 +1,27 @@
-import { Fragment } from 'react';
-import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react';
+import { useEffect } from 'react';
 import { X } from 'lucide-react';
 
-export default function Modal({ open, onClose, title, size = 'md', children }) {
-  const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' };
+export default function Modal({ open, onClose, title, children, footer, width = 'max-w-lg' }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') onClose?.(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
 
+  if (!open) return null;
   return (
-    <Transition show={open} as={Fragment}>
-      <Dialog onClose={onClose} className="relative z-50">
-        <TransitionChild
-          as={Fragment}
-          enter="ease-out duration-200"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="ease-in duration-150"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
-        >
-          <div className="fixed inset-0 bg-black/40" />
-        </TransitionChild>
-
-        <div className="fixed inset-0 flex items-center justify-center p-4">
-          <TransitionChild
-            as={Fragment}
-            enter="ease-out duration-200"
-            enterFrom="opacity-0 scale-95"
-            enterTo="opacity-100 scale-100"
-            leave="ease-in duration-150"
-            leaveFrom="opacity-100 scale-100"
-            leaveTo="opacity-0 scale-95"
-          >
-            <DialogPanel
-              className={`w-full ${widths[size]} bg-white rounded-card shadow-modal animate-scale-in`}
-            >
-              {title && (
-                <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-                  <DialogTitle className="text-lg font-semibold text-slate-900">
-                    {title}
-                  </DialogTitle>
-                  <button
-                    onClick={onClose}
-                    className="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-                    aria-label="Close"
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
-              )}
-              <div className="px-5 py-4">{children}</div>
-            </DialogPanel>
-          </TransitionChild>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4">
+      <div className={`mt-16 w-full ${width} border border-gov-line bg-white shadow-panel`} role="dialog" aria-modal="true">
+        <div className="flex items-center justify-between border-b border-gov-line bg-gov-sky px-4 py-2.5">
+          <h2 className="text-sm font-semibold text-gov-navy">{title}</h2>
+          <button onClick={onClose} aria-label="Close" className="text-gov-muted hover:text-gov-navy">
+            <X size={16} />
+          </button>
         </div>
-      </Dialog>
-    </Transition>
+        <div className="px-4 py-4 text-sm">{children}</div>
+        {footer && <div className="flex justify-end gap-2 border-t border-gov-line bg-gov-mist px-4 py-3">{footer}</div>}
+      </div>
+    </div>
   );
 }

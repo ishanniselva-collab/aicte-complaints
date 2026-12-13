@@ -98,6 +98,7 @@ complaint-dashboard/
 ```bash
 createdb complaint_dashboard
 psql -U <your_postgres_username> complaint_dashboard < server/schema.sql
+psql -U <your_postgres_username> complaint_dashboard < server/migrations/003_govt_portal.sql
 ```
 
 > `schema.sql` automatically enables `pg_trgm`, creates all tables, and adds indexes.
@@ -169,7 +170,7 @@ psql -U <your_postgres_username> -d complaint_dashboard -f server/migrations/001
 psql -U <your_postgres_username> -d complaint_dashboard -f server/migrations/002_add_is_active.sql
 ```
 
-> Fresh installs using `schema.sql` do **not** need to run these migrations.
+> Fresh installs using `schema.sql` do **not** need 001 or 002, but **do** need 003 (see Database Setup). Existing databases need 003 too.
 
 ---
 

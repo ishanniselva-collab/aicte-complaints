@@ -1,49 +1,32 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import Sidebar from './Sidebar';
-import TopBar from './TopBar';
+import { getNotifications } from '../api';
+import GovHeader from './GovHeader';
+import GovFooter from './GovFooter';
 
 export default function AppShell({ children }) {
   const { user } = useAuth();
-  const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const [unread, setUnread] = useState(0);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-      return () => { document.body.style.overflow = ''; };
-    }
-  }, [mobileOpen]);
+    if (!user) return;
+    getNotifications({ unread_only: true })
+      .then((r) => setUnread(r.data.length))
+      .catch(() => setUnread(0));
+  }, [user, location.pathname]);
 
   if (!user) return children;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100">
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 bg-black/30 z-20 lg:hidden animate-fade-in"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
-
-      <div className="hidden lg:block">
-        <Sidebar collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
-      </div>
-
-      {mobileOpen && (
-        <div className="fixed inset-y-0 left-0 z-30 lg:hidden animate-slide-in">
-          <Sidebar collapsed={false} onToggle={() => setMobileOpen(false)} />
-        </div>
-      )}
-
-      <div
-        className={`min-h-screen transition-all duration-250 ${
-          collapsed ? 'lg:pl-[68px]' : 'lg:pl-[240px]'
-        }`}
-      >
-        <TopBar onMenuClick={() => setMobileOpen(true)} />
-        <main className="p-4 lg:p-6">{children}</main>
-      </div>
+    <div className="flex min-h-screen flex-col bg-gov-mist">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <GovHeader unread={unread} />
+      <main id="main-content" className="gov-container w-full flex-1 py-5">
+        {children}
+      </main>
+      <GovFooter />
     </div>
   );
 }

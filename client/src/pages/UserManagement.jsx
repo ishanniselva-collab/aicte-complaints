@@ -197,7 +197,7 @@ export default function UserManagement() {
               onClick={() => setFilter(f.key)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
                 filter === f.key
-                  ? 'bg-brand-600 text-white'
+                  ? 'bg-gov-blue text-white'
                   : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -215,7 +215,7 @@ export default function UserManagement() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search users..."
-            className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-btn bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
+            className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-btn bg-white focus:outline-none focus:ring-2 focus:ring-gov-blue/40 focus:border-gov-blue"
           />
         </div>
       </div>

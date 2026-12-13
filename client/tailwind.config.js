@@ -1,61 +1,37 @@
+/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
-          950: '#1e1b4e',
+        // Government portal palette: deep navy, royal blue, restrained status accents.
+        gov: {
+          navy: '#0b2545',
+          navy2: '#123a63',
+          blue: '#15539e',
+          blue2: '#1d6bc4',
+          sky: '#e8eff8',
+          mist: '#f4f6f9',
+          line: '#d3dae4',
+          ink: '#1c2733',
+          muted: '#5b6b7c',
+          saffron: '#c2650a',
+          green: '#0f6b3e',
+          red: '#a32020',
+          amber: '#8a5a00',
         },
-        surface: {
-          DEFAULT: '#ffffff',
-          secondary: '#f8fafc',
-          tertiary: '#f1f5f9',
-        },
-        page: '#f8fafc',
+      },
+      fontFamily: {
+        sans: ['"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        serif: ['Georgia', '"Times New Roman"', 'serif'],
       },
       borderRadius: {
-        card: '0.75rem',
-        btn: '0.5rem',
+        card: '3px',
+        btn: '2px',
       },
       boxShadow: {
-        card: '0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04)',
-        'card-hover': '0 4px 12px 0 rgb(0 0 0 / 0.07)',
-        modal: '0 20px 60px -12px rgb(0 0 0 / 0.2)',
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.15s ease-out',
-        'slide-in': 'slideIn 0.2s ease-out',
-        'slide-up': 'slideUp 0.2s ease-out',
-        'scale-in': 'scaleIn 0.2s ease-out',
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideIn: {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(0)' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(8px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        scaleIn: {
-          '0%': { opacity: '0', transform: 'scale(0.95)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
+        card: '0 1px 2px rgba(11, 37, 69, 0.06)',
+        panel: '0 1px 3px rgba(11, 37, 69, 0.10)',
       },
     },
   },
