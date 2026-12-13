@@ -83,7 +83,7 @@ export default function InstitutionManagement() {
     {
       key: 'name', label: 'Institution',
       render: (r) => (
-        <Link to={`/institutions/${r.id}`} className="font-medium text-brand-600 hover:text-brand-700 hover:underline">
+        <Link to={`/institutions/${r.id}`} className="font-medium text-gov-blue hover:text-gov-navy hover:underline">
           {r.name}
         </Link>
       ),
@@ -99,7 +99,7 @@ export default function InstitutionManagement() {
       render: (r) => (
         <button
           onClick={(e) => { e.stopPropagation(); openEdit(r); }}
-          className="p-1.5 rounded-md text-slate-400 hover:text-brand-600 hover:bg-brand-50 transition-colors"
+          className="p-1.5 rounded-md text-slate-400 hover:text-gov-blue hover:bg-gov-sky transition-colors"
           aria-label="Edit institution"
         >
           <Pencil size={14} />
@@ -127,7 +127,7 @@ export default function InstitutionManagement() {
           placeholder="Search by institution name or AICTE ID..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-btn text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 transition-colors"
+          className="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-btn text-sm focus:outline-none focus:ring-2 focus:ring-gov-blue/40 focus:border-gov-blue transition-colors"
         />
       </div>
 

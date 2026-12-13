@@ -1,22 +1,18 @@
-import { forwardRef } from 'react';
-
-const Select = forwardRef(({ label, error, className = '', children, ...props }, ref) => (
-  <div className={className}>
-    {label && (
-      <label className="block text-sm font-medium text-slate-700 mb-1.5">{label}</label>
-    )}
-    <select
-      ref={ref}
-      className={`w-full rounded-btn border px-3 py-2 text-sm bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 ${
-        error ? 'border-red-300' : 'border-slate-300'
-      }`}
-      {...props}
-    >
-      {children}
-    </select>
-    {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
-  </div>
-));
-
-Select.displayName = 'Select';
-export default Select;
+export default function Select({ label, children, hint, required, className = '', ...props }) {
+  return (
+    <label className="block">
+      {label && (
+        <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gov-muted">
+          {label}{required && <span className="text-gov-red"> *</span>}
+        </span>
+      )}
+      <select
+        className={`w-full rounded-btn border border-gov-line bg-white px-3 py-2 text-sm text-gov-ink focus:border-gov-blue focus:outline-none focus:ring-1 focus:ring-gov-blue ${className}`}
+        {...props}
+      >
+        {children}
+      </select>
+      {hint && <span className="mt-1 block text-xs text-gov-muted">{hint}</span>}
+    </label>
+  );
+}

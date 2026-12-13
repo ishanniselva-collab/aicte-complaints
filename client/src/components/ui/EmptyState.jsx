@@ -1,14 +1,10 @@
-import { Inbox } from 'lucide-react';
-
-export default function EmptyState({ icon: Icon = Inbox, title = 'No results found', message, children }) {
+export default function EmptyState({ icon: Icon, title, message, action }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 text-center animate-fade-in">
-      <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mb-4">
-        <Icon size={24} className="text-slate-400" />
-      </div>
-      <p className="text-sm font-medium text-slate-700">{title}</p>
-      {message && <p className="mt-1 text-sm text-slate-500">{message}</p>}
-      {children && <div className="mt-4">{children}</div>}
+    <div className="border border-dashed border-gov-line bg-white px-6 py-12 text-center">
+      {Icon && <Icon size={28} className="mx-auto mb-3 text-[#9aa8b7]" />}
+      <p className="font-semibold text-gov-navy">{title}</p>
+      {message && <p className="mx-auto mt-1 max-w-md text-sm text-gov-muted">{message}</p>}
+      {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }

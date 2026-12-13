@@ -3,32 +3,68 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    @apply bg-gov-mist text-gov-ink antialiased;
+    font-size: 15px;
+  }
+
+  a {
+    @apply text-gov-blue underline-offset-2;
   }
 
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    outline: 2px solid #15539e;
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3 {
+    @apply text-gov-navy;
   }
 }
 
 @layer components {
-  .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+  .gov-container {
+    @apply mx-auto w-full max-w-[1240px] px-4 lg:px-6;
   }
 
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 6px;
+  .gov-section-title {
+    @apply flex items-center gap-2 text-[15px] font-semibold text-gov-navy uppercase tracking-wide;
   }
 
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
+  .gov-section-title::before {
+    content: '';
+    @apply inline-block h-4 w-1 bg-gov-blue;
   }
 
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgba(148, 163, 184, 0.4);
-    border-radius: 3px;
+  .gov-link-plain {
+    @apply text-gov-blue no-underline hover:underline;
+  }
+
+  .gov-table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .gov-table th {
+    @apply bg-gov-sky text-gov-navy text-left font-semibold px-3 py-2.5 border-b border-gov-line whitespace-nowrap;
+  }
+
+  .gov-table td {
+    @apply px-3 py-2.5 border-b border-gov-line align-top;
+  }
+
+  .gov-table tbody tr:hover {
+    @apply bg-[#f7fafd];
+  }
+
+  .skip-link {
+    @apply absolute -left-[9999px] top-0 z-50 bg-white px-4 py-2 text-gov-blue;
+  }
+
+  .skip-link:focus {
+    @apply left-2 top-2;
   }
 }

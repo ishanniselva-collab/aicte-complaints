@@ -1,19 +1,16 @@
-const colorMap = {
-  gray: 'bg-slate-100 text-slate-700 ring-1 ring-slate-200/60',
-  blue: 'bg-blue-50 text-blue-700 ring-1 ring-blue-200/60',
-  indigo: 'bg-brand-50 text-brand-700 ring-1 ring-brand-200/60',
-  purple: 'bg-purple-50 text-purple-700 ring-1 ring-purple-200/60',
-  amber: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200/60',
-  red: 'bg-red-50 text-red-700 ring-1 ring-red-200/60',
-  green: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/60',
-  orange: 'bg-orange-50 text-orange-700 ring-1 ring-orange-200/60',
+const TONES = {
+  blue: 'bg-gov-sky text-gov-blue border-[#b8cde6]',
+  green: 'bg-[#eaf5ef] text-gov-green border-[#b6d8c5]',
+  red: 'bg-[#fdecec] text-gov-red border-[#e8b6b6]',
+  amber: 'bg-[#fdf5e6] text-gov-amber border-[#e6cfa3]',
+  orange: 'bg-[#fdf1e6] text-[#9a4a00] border-[#e8c7a3]',
+  purple: 'bg-[#f0eef8] text-[#4b3f86] border-[#cfc7e6]',
+  gray: 'bg-gov-mist text-gov-muted border-gov-line',
 };
 
-export default function Badge({ color = 'gray', children, className = '' }) {
+export default function Badge({ children, color = 'gray', className = '' }) {
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${colorMap[color] || colorMap.gray} ${className}`}
-    >
+    <span className={`inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${TONES[color] || TONES.gray} ${className}`}>
       {children}
     </span>
   );

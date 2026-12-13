@@ -1,30 +1,23 @@
 export function SkeletonLine({ className = '' }) {
-  return <div className={`h-4 bg-slate-200 rounded animate-pulse ${className}`} />;
+  return <div className={`animate-pulse rounded-sm bg-[#e7ecf2] ${className}`} />;
 }
 
 export function SkeletonCard() {
   return (
-    <div className="bg-white rounded-card border border-slate-200/80 shadow-card p-5 space-y-3">
-      <SkeletonLine className="w-1/3 h-5" />
-      <SkeletonLine className="w-full" />
-      <SkeletonLine className="w-2/3" />
+    <div className="border border-gov-line bg-white p-4">
+      <SkeletonLine className="mb-3 h-3 w-1/3" />
+      <SkeletonLine className="mb-2 h-2.5 w-full" />
+      <SkeletonLine className="h-2.5 w-2/3" />
     </div>
   );
 }
 
-export function SkeletonTable({ rows = 5, cols = 4 }) {
+export function SkeletonTable({ rows = 5 }) {
   return (
-    <div className="bg-white rounded-card border border-slate-200/80 shadow-card overflow-hidden">
-      <div className="border-b border-slate-100 px-5 py-3 flex gap-4">
-        {Array.from({ length: cols }).map((_, i) => (
-          <SkeletonLine key={i} className="flex-1 h-3" />
-        ))}
-      </div>
-      {Array.from({ length: rows }).map((_, r) => (
-        <div key={r} className="px-5 py-3 flex gap-4 border-b border-slate-50 last:border-0">
-          {Array.from({ length: cols }).map((_, c) => (
-            <SkeletonLine key={c} className="flex-1" />
-          ))}
+    <div className="border border-gov-line bg-white">
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} className="border-b border-gov-line p-3 last:border-0">
+          <SkeletonLine className="h-3 w-full" />
         </div>
       ))}
     </div>
@@ -33,11 +26,11 @@ export function SkeletonTable({ rows = 5, cols = 4 }) {
 
 export function SkeletonStatCards({ count = 4 }) {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="bg-white rounded-card border border-slate-200/80 shadow-card p-5 space-y-2">
-          <SkeletonLine className="w-16 h-3" />
-          <SkeletonLine className="w-20 h-7" />
+        <div key={i} className="border border-gov-line bg-white p-3">
+          <SkeletonLine className="mb-2 h-2.5 w-2/3" />
+          <SkeletonLine className="h-5 w-1/3" />
         </div>
       ))}
     </div>

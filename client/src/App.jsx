@@ -8,11 +8,15 @@ import Dashboard from './pages/Dashboard';
 import ComplaintsList from './pages/ComplaintsList';
 import NewComplaint from './pages/NewComplaint';
 import ComplaintDetail from './pages/ComplaintDetail';
-import OverlapAlerts from './pages/OverlapAlerts';
+import BureauCoordination from './pages/BureauCoordination';
+import Bureaus from './pages/Bureaus';
+import Notifications from './pages/Notifications';
+import Institutions from './pages/Institutions';
 import Reports from './pages/Reports';
 import InstitutionProfile from './pages/InstitutionProfile';
 import UserManagement from './pages/UserManagement';
 import InstitutionManagement from './pages/InstitutionManagement';
+import { WRITE_ROLES } from './constants';
 
 function Root() {
   const { user, loading } = useAuth();
@@ -26,10 +30,7 @@ export default function App() {
       <BrowserRouter>
         <Toaster
           position="top-right"
-          toastOptions={{
-            duration: 4000,
-            style: { fontSize: '14px', borderRadius: '8px' },
-          }}
+          toastOptions={{ duration: 4000, style: { fontSize: '13px', borderRadius: '2px' } }}
         />
         <AppShell>
           <Routes>
@@ -38,24 +39,19 @@ export default function App() {
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/complaints" element={<ProtectedRoute><ComplaintsList /></ProtectedRoute>} />
             <Route path="/complaints/new" element={
-              <ProtectedRoute roles={['admin','rb_officer','pgrc_officer','bureau_officer','regional_officer']}>
-                <NewComplaint />
-              </ProtectedRoute>
+              <ProtectedRoute roles={WRITE_ROLES}><NewComplaint /></ProtectedRoute>
             } />
             <Route path="/complaints/:id" element={<ProtectedRoute><ComplaintDetail /></ProtectedRoute>} />
-            <Route path="/overlaps" element={<ProtectedRoute><OverlapAlerts /></ProtectedRoute>} />
-            <Route path="/reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
+            <Route path="/coordination" element={<ProtectedRoute><BureauCoordination /></ProtectedRoute>} />
+            <Route path="/bureaus" element={<ProtectedRoute><Bureaus /></ProtectedRoute>} />
+            <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+            <Route path="/institutions" element={<ProtectedRoute><Institutions /></ProtectedRoute>} />
             <Route path="/institutions/:id" element={<ProtectedRoute><InstitutionProfile /></ProtectedRoute>} />
-            <Route path="/admin/users" element={
-              <ProtectedRoute roles={['admin']}>
-                <UserManagement />
-              </ProtectedRoute>
-            } />
-            <Route path="/admin/institutions" element={
-              <ProtectedRoute roles={['admin']}>
-                <InstitutionManagement />
-              </ProtectedRoute>
-            } />
+            <Route path="/reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
+            <Route path="/admin/users" element={<ProtectedRoute roles={['admin']}><UserManagement /></ProtectedRoute>} />
+            <Route path="/admin/institutions" element={<ProtectedRoute roles={['admin']}><InstitutionManagement /></ProtectedRoute>} />
+            <Route path="/overlaps" element={<Navigate to="/coordination" replace />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
         </AppShell>
       </BrowserRouter>
